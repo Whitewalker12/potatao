@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Menu - Canteen Pre-order{% endblock %}
+{% block content %}
+<h1>Menu</h1>
+
+<form class="card add-form" method="post" action="{{ url_for('manager_add') }}" novalidate>
+  <h2>Add a menu item</h2>
+  <div class="row">
+    <div>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" maxlength="40" placeholder="e.g. Aloo Paratha">
+    </div>
+    <div>
+      <label for="price">Price (Rs)</label>
+      <input id="price" name="price" type="text" inputmode="numeric" placeholder="1 to {{ max_price }}">
+    </div>
+    <div>
+      <label for="stock">Stock</label>
+      <input id="stock" name="stock" type="text" inputmode="numeric" placeholder="0 to {{ max_stock }}">
+    </div>
+    <div class="row-btn">
+      <button class="btn btn-primary" type="submit">Add item</button>
+    </div>
+  </div>
+</form>
+
+<section class="card">
+  <h2>Items</h2>
+  <table class="menu-table">
+    <thead>
+      <tr>
+        <th>Item</th>
+        <th colspan="3"><span class="edit-head"><span>Price (Rs)</span><span>Stock</span></span></th>
+        <th class="num">Times ordered</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for item in menu %}
+      <tr>
+        <td><strong>{{ item.name }}</strong></td>
+        <td colspan="3">
+          <form method="post" action="{{ url_for('manager_update', item_id=item.item_id) }}" class="edit-form" novalidate>
+            <input name="price" type="text" inputmode="numeric" value="{{ item.price }}" aria-label="Price of {{ item.name }}">
+            <input name="stock" type="text" inputmode="numeric" value="{{ item.stock }}" aria-label="Stock of {{ item.name }}">
+            <button class="btn btn-small" type="submit">Save</button>
+          </form>
+        </td>
+        <td class="num">{{ item.times_ordered }}</td>
+        <td>
+          <form method="post" action="{{ url_for('manager_delete', item_id=item.item_id) }}" class="inline">
+            <button class="btn btn-small btn-danger" type="submit"
+                    title="{{ 'Ordered before, so it cannot be deleted' if item.times_ordered else 'Delete this item' }}">Delete</button>
+          </form>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="6" class="muted">No items yet. Add one above.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  <p class="hint">Only an item that was never ordered can be deleted. To stop selling one that was, set its stock to 0.</p>
+</section>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Summary - Canteen Pre-order{% endblock %}
+{% block content %}
+<h1>Sales summary</h1>
+
+<div class="stats">
+  <div class="stat">
+    <span class="stat-label">Total sales</span>
+    <span class="stat-value">Rs {{ s.sales }}</span>
+    <span class="stat-note">SUM(total) over {{ s.orders }} order{{ '' if s.orders == 1 else 's' }}</span>
+  </div>
+  <div class="stat stat-accent">
+    <span class="stat-label">Best-selling item</span>
+    <span class="stat-value">
+      {% if s.best %}{{ s.best | map(attribute='name') | join(' & ') }}{% else %}No orders yet{% endif %}
+    </span>
+    <span class="stat-note">{% if s.best %}{{ s.best[0].sold }} portions sold{% else %}Place an order to see it{% endif %}</span>
+  </div>
+  <div class="stat">
+    <span class="stat-label">Average order</span>
+    <span class="stat-value">Rs {{ s.average }}</span>
+    <span class="stat-note">AVG(total) &middot; {{ s.portions }} portions in all</span>
+  </div>
+</div>
+
+<div class="split">
+  <section class="card">
+    <h2>Sales by item</h2>
+    <table>
+      <thead><tr><th>Item</th><th class="num">Orders</th><th class="num">Sold</th><th class="num">Sales</th><th class="bar-col"></th></tr></thead>
+      <tbody>
+      {% for row in s.by_item %}
+        <tr>
+          <td>{{ row.name }}</td>
+          <td class="num">{{ row.orders }}</td>
+          <td class="num">{{ row.sold }}</td>
+          <td class="num">Rs {{ row.sales }}</td>
+          <td class="bar-col">
+            <span class="bar" style="width: {{ (100 * row.sales / s.top_sales) | round(0) if s.top_sales else 0 }}%"></span>
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="5" class="muted">The menu is empty.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <aside class="card">
+    <h2>Today's slots</h2>
+    <ul class="slot-list">
+      {% for slot, n in s.slots_today.items() %}
+        <li>
+          <span>{{ slot }}</span>
+          <span class="meter"><span style="width: {{ (100 * n / slot_limit) | round(0) }}%" class="{{ 'meter-full' if n >= slot_limit }}"></span></span>
+          <span class="num">{{ n }}/{{ slot_limit }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </aside>
+</div>
+{% endblock %}

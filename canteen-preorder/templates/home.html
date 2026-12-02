@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>Skip the lunch queue</h1>
+  <p class="lead">Order your snack now and pick it up at a fixed time. Who are you?</p>
+</section>
+
+<div class="cards two">
+  <form class="card" method="post" action="{{ url_for('login') }}">
+    <input type="hidden" name="role" value="student">
+    <h2>I'm a student</h2>
+    <p class="muted">Order a snack for a pickup slot, then collect it at the counter.</p>
+    <button class="btn btn-primary" type="submit">Order a snack</button>
+  </form>
+
+  <form class="card" method="post" action="{{ url_for('login') }}">
+    <input type="hidden" name="role" value="manager">
+    <h2>I'm the canteen manager</h2>
+    <p class="muted">Look after the menu, see what to prepare, read the sales summary.</p>
+    <label for="pin">Manager PIN</label>
+    <input id="pin" name="pin" type="password" inputmode="numeric" autocomplete="off" placeholder="PIN" required>
+    <p class="hint">Demo PIN: 1234</p>
+    <button class="btn btn-dark" type="submit">Open manager side</button>
+  </form>
+</div>
+{% endblock %}

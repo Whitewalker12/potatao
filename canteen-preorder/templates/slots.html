@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Orders for {{ slot }} - Canteen Pre-order{% endblock %}
+{% block content %}
+<h1>Orders by pickup slot</h1>
+
+<div class="slot-picker">
+  {% for s in slots %}
+    {% set n = counts[s] %}
+    <a href="{{ url_for('slots', slot=s) }}" class="slot-chip {{ 'current' if s == slot }} {{ 'full' if n >= slot_limit }}">
+      <span class="slot-time">{{ s }}</span>
+      <span class="slot-count">{{ n }}/{{ slot_limit }}</span>
+    </a>
+  {% endfor %}
+</div>
+
+<div class="split">
+  <section class="card">
+    <h2>Orders for {{ slot }} today</h2>
+    <table>
+      <thead><tr><th>#</th><th>Name</th><th>Item</th><th class="num">Qty</th><th class="num">Total</th><th>Status</th></tr></thead>
+      <tbody>
+      {% for o in orders %}
+        <tr>
+          <td><a href="{{ url_for('receipt', order_id=o.order_id) }}">{{ o.order_id }}</a></td>
+          <td>{{ o.customer_name }}</td>
+          <td>{{ o.item_name }}</td>
+          <td class="num">{{ o.quantity }}</td>
+          <td class="num">Rs {{ o.total }}</td>
+          <td>
+            {% if o.picked_up %}
+              <span class="tag tag-green">Picked up</span>
+            {% else %}
+              <form method="post" action="{{ url_for('pickup', order_id=o.order_id) }}" class="inline">
+                <input type="hidden" name="slot" value="{{ slot }}">
+                <button class="btn btn-small" type="submit">Mark picked up</button>
+              </form>
+            {% endif %}
+          </td>
+        </tr>
+      {% else %}
+        <tr><td colspan="6" class="muted">No orders for this slot yet.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </section>
+
+  <aside class="card">
+    <h2>Still to prepare</h2>
+    {% if to_prepare %}
+      <ul class="prep">
+        {% for p in to_prepare %}
+          <li><span class="prep-qty">{{ p.portions }}</span> {{ p.name }}</li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="muted">Nothing waiting for {{ slot }}.</p>
+    {% endif %}
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Receipt #{{ o.order_id }} - Canteen Pre-order{% endblock %}
+{% block content %}
+<div class="receipt">
+  <div class="receipt-head">
+    <span class="brand-mark big">CP</span>
+    <h1>Order #{{ o.order_id }}</h1>
+    <p class="muted">Show this at the counter</p>
+  </div>
+
+  <dl class="receipt-lines">
+    <dt>Name</dt><dd>{{ o.customer_name }}</dd>
+    <dt>Pickup</dt><dd><strong>{{ o.pickup_slot }}</strong> on {{ o.order_date }}</dd>
+    <dt>Item</dt><dd>{{ o.item_name }}</dd>
+    <dt>Quantity</dt><dd>{{ o.quantity }} x Rs {{ (o.total // o.quantity) }}</dd>
+  </dl>
+
+  <div class="receipt-total">
+    <span>Total</span>
+    <span>Rs {{ o.total }}</span>
+  </div>
+
+  <p class="receipt-status">
+    {% if o.picked_up %}<span class="tag tag-green">Picked up</span>{% else %}<span class="tag tag-amber">Waiting for pickup</span>{% endif %}
+  </p>
+
+  <div class="actions">
+    <a class="btn btn-primary" href="{{ url_for('order') }}">Order another</a>
+    <a class="btn btn-light" href="{{ url_for('slots', slot=o.pickup_slot) }}">See the {{ o.pickup_slot }} slot</a>
+  </div>
+</div>
+{% endblock %}
