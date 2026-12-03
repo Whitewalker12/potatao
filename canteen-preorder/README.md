@@ -33,7 +33,7 @@ To change the PIN, set an environment variable before starting the app: `CANTEEN
 | 4 | Never breaks; friendly messages for bad input | Every input is checked; friendly 404, 405 and 500 pages; 28 tests |
 | 5 | One summary page worked out with SQL | **Summary** page: `SUM`, `COUNT`, `AVG` |
 | 6 | A PPT | `presentation/Canteen_Preorder.pptx` (speaker notes on every slide) |
-| 7 | A small demo (screenshots) | `demo/01-home.png` … `demo/10-delete-refused.png`, also in the PPT |
+| 7 | A small demo | `demo/Canteen_Preorder_Demo.mp4` (2:21 captioned video), plus screenshots `demo/01-home.png` … `demo/10-delete-refused.png` (also in the PPT) |
 
 ## Plan
 
@@ -126,7 +126,8 @@ manager-only pages, an empty summary, and the friendly error pages.
 
 ## Demo (the brief's demo moment)
 
-Screenshots of every step are in `demo/`. To show it live:
+`demo/Canteen_Preorder_Demo.mp4` is a 2-minute captioned video of the whole demo, recorded from
+the running app. Screenshots of every step are in `demo/` too. To show it live:
 
 1. Log in as manager (PIN 1234) and set **Paneer Roll** stock to **1**. Press Save.
 2. Switch user and choose Student. Order 1 Paneer Roll as *Priya* to get the receipt.
@@ -154,6 +155,6 @@ schema.sql          the two tables
 templates/          one HTML page per screen
 static/style.css    the look
 test_app.py         28 automated tests
-demo/               screenshots of the demo
+demo/               the demo video and screenshots
 presentation/       the PPT
 ```
