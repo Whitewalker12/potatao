@@ -159,4 +159,5 @@ static/style.css    the look
 test_app.py         28 automated tests
 demo/               the demo video and screenshots
 presentation/       the PPT
+report/             the project report (Word)
 ```
