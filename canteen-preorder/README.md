@@ -2,6 +2,8 @@
 
 **Project 5, Evaluation Project, Programming Lab-I** (B.S. Data Science & AI, IIM Sambalpur)
 
+By **Divyansh Jaiswal** (2025BSDSAI038)
+
 Students order a snack for a pickup slot. The canteen manager looks after the menu, sees what to
 prepare for each slot, and reads the sales summary. Built with Flask and SQLite, the same size as
 the Vending Machine from class.
